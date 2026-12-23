@@ -3,7 +3,7 @@
 # Debian, not Alpine. better-sqlite3 13 ships prebuilt linux-x64/arm64 bindings inside the
 # package and loads them first, so the image needs no compiler toolchain.
 
-FROM node:24-bookworm-slim AS build
+FROM node:24.24.0-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json .npmrc ./
 # --ignore-scripts: npm 11.19 runs node-gyp for better-sqlite3 despite its "gypfile": false,
@@ -18,7 +18,7 @@ COPY . .
 # SQLite at import time. createDb() creates data/ itself; the file dies with this stage.
 RUN npm run build && npm prune --omit=dev
 
-FROM node:24-bookworm-slim AS runtime
+FROM node:24.24.0-bookworm-slim AS runtime
 WORKDIR /app
 # Coolify's health check runs `curl … || wget …` inside the container and replaces the
 # HEALTHCHECK below. The slim image ships neither, so without curl the container is marked
